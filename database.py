@@ -1,4 +1,5 @@
 
+
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
@@ -15,12 +16,10 @@ database = os.getenv("DB_NAME")
 
 DATABASE_URL = (
     f"mysql+pymysql://{user}:{password}@{host}:{port}/{database}"
+    "?ssl_verify_cert=true&ssl_verify_identity=true"
 )
 
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"ssl": {}}
-)
+engine = create_engine(DATABASE_URL,pool_recycle=300)
 
 sessionlocal = sessionmaker(bind=engine)
 Base = declarative_base()
@@ -31,5 +30,4 @@ def get_db():
     try:
         yield db
     finally:
-        db.close()        
-            
+        db.close()
