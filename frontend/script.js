@@ -276,7 +276,18 @@ document.getElementById("registerEmployeeForm").addEventListener("submit", async
         const data = await response.json();
 
         if (!response.ok) {
-            message.textContent = data.detail || "Employee registration failed";
+            if (Array.isArray(data.detail)) {
+                message.textContent = data.detail
+                   .map(error => {
+                       if (error.loc.includes("Password")) {
+                         return "Password should be at least 8 characters.";
+                       }
+                       return error.msg;
+                   })
+                   .join(", ");
+            } else {
+                message.textContent = data.detail || "Employee registration failed";
+            }
             return;
         }
 

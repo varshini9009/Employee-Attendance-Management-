@@ -199,3 +199,16 @@ To stop the running FastAPI server, return to the VS Code terminal and press:
 ## 10. Conclusion
 
 The Employee Attendance Management System helps manage employee details, attendance, and leave requests in one place. It provides different access for Admins, Managers, and Employees. This project helped me gain practical knowledge of Python, FastAPI, MySQL, SQLAlchemy, and frontend development.
+
+## Demo Login Credentials
+
+Explore the different dashboards using these demo accounts:
+
+|  Role    |  Username  |     Email     |  Password  |
+|----------|------------|---------------|------------|
+
+| Admin    | admin  | admin@gmail.com   | admin@12345
+| Manager  | adhi   | adhi@gmail.com    | adhi@123
+| Employee | sri    | sri@gmail.com     | sri@1234|
+
+Each account provides access to its respective dashboard.
