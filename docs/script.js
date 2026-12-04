@@ -273,12 +273,24 @@ document.getElementById("registerEmployeeForm").addEventListener("submit", async
         });
 
         const data = await response.json();
-
         if (!response.ok) {
-            message.textContent = data.detail || "Employee registration failed";
+            if (Array.isArray(data.detail)) {
+                message.textContent = data.detail
+                   .map(error => {
+                       if (error.loc.includes("Password")) {
+                         return "Password should be at least 8 characters.";
+                       }
+                       return error.msg;
+                   })
+                   .join(", ");
+            } else if (typeof data.detail === "string") {
+               message.textContent = data.detail;
+            } else {
+               message.textContent = "Employee registration failed. Please check the entered details.";
+            }
             return;
         }
-
+       
         message.textContent = "Employee registered successfully!";
         event.target.reset();
 
