@@ -208,7 +208,7 @@ Explore the different dashboards using these demo accounts:
 |----------|------------|---------------|------------|
 
 | Admin    | admin  | admin@gmail.com   | admin@12345
-| Manager  | adhi   | adhi@gmail.com    | adhi@123
-| Employee | sri    | sri@gmail.com     | sri@1234|
+| Manager  | adhi   | adhi@gmail.com    | adhi@1234
+| Employee | sri    | sri@gmail.com     | sri@12345|
 
 Each account provides access to its respective dashboard.
