@@ -285,8 +285,10 @@ document.getElementById("registerEmployeeForm").addEventListener("submit", async
                        return error.msg;
                    })
                    .join(", ");
+            } else if (typeof data.detail === "string") {
+               message.textContent = data.detail;
             } else {
-                message.textContent = data.detail || "Employee registration failed";
+               message.textContent = "Employee registration failed. Please check the entered details.";
             }
             return;
         }
